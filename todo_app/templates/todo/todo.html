@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Todo App</title>
+    <link rel="stylesheet" href="{% static 'todo/todo.css' %}">
+
+    
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="task" placeholder="Enter task" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.completed %}
+                <del>{{ task.title }}</del>
+            {% else %}
+                {{ task.title }}
+                <a href="{% url 'complete_task' task.id %}">Complete</a>
+            {% endif %}
+
+            <a href="{% url 'update_task' task.id %}">Update</a>
+            <a href="{% url 'delete_task' task.id %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No tasks available</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
